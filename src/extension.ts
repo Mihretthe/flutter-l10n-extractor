@@ -1,26 +1,40 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import { execFile } from 'child_process';
+import * as path from 'path';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
+  console.log('L10N Extractor Activated');
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "flutter-l10n-extractor" is now active!');
+  const disposable = vscode.commands.registerCommand(
+    'flutterL10n.extract',
+    () => {
+      const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('flutter-l10n-extractor.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from flutter-l10n-extractor!');
-	});
+      if (!workspaceFolder) {
+        vscode.window.showErrorMessage('No workspace open');
+        return;
+      }
 
-	context.subscriptions.push(disposable);
+      const projectPath = workspaceFolder.uri.fsPath;
+      const scriptPath = path.join(
+        context.extensionPath,
+        'python',
+        'extractor.py'
+      );
+
+      execFile('python', [scriptPath, projectPath], (err, stdout, stderr) => {
+        if (err) {
+          vscode.window.showErrorMessage(`Error: ${stderr || err.message}`);
+          return;
+        }
+
+        vscode.window.showInformationMessage('Strings extracted successfully!');
+        console.log(stdout);
+      });
+    }
+  );
+
+  context.subscriptions.push(disposable);
 }
 
-// This method is called when your extension is deactivated
 export function deactivate() {}

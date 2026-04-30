@@ -1,7 +1,7 @@
 {
   "name": "flutter-l10n-extractor",
-  "displayName": "flutter-l10n-extractor",
-  "description": "It helps you to extract the static strings from your code so that it is easier for localization",
+  "displayName": "L10N Extractor",
+  "description": "Extract static strings from Flutter, React, Next.js, Python, and Java projects for localization.",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.116.0"
@@ -9,13 +9,15 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onCommand:flutterL10n.extract"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "flutter-l10n-extractor.helloWorld",
-        "title": "Hello World"
+        "command": "flutterL10n.extract",
+        "title": "Extract Strings for Localization"
       }
     ]
   },
